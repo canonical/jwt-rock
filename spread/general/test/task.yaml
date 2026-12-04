@@ -1,16 +1,16 @@
-summary: test the 'jwt-rock' project
+summary: test the 'jwt-rock:26.04' project
 
 execute: |
   
-  docker run --rm jwt-rock exec jwt --help 2>&1 | grep -Fiq "jwt"
+  docker run --rm jwt-rock:26.04 exec jwt --help 2>&1 | grep -Fiq "jwt"
 
   # Sign a JWT containing a claim
   echo "my-test-secret" > "$PWD/test.key"
-  docker run --rm -v "$PWD":/mnt jwt-rock exec jwt -sign + -alg HS256 -key /mnt/test.key -claim sub=123 > "$PWD/token.txt"
+  docker run --rm -v "$PWD":/mnt jwt-rock:26.04 exec jwt -sign + -alg HS256 -key /mnt/test.key -claim sub=123 > "$PWD/token.txt"
 
   # Verify the token and check the claim
-  docker run --rm -v "$PWD":/mnt jwt-rock exec jwt -verify /mnt/token.txt -alg HS256 -key /mnt/test.key | grep -Fq '"sub": "123"'
+  docker run --rm -v "$PWD":/mnt jwt-rock:26.04 exec jwt -verify /mnt/token.txt -alg HS256 -key /mnt/test.key | grep -Fq '"sub": "123"'
 
   # Attempt to verify the token with the wrong key
   echo "wrong-secret" > "$PWD/wrong.key"
-  ! docker run --rm -v "$PWD":/mnt jwt-rock exec jwt -verify /mnt/token.txt -alg HS256 -key /mnt/wrong.key || exit 1
+  ! docker run --rm -v "$PWD":/mnt jwt-rock:26.04 exec jwt -verify /mnt/token.txt -alg HS256 -key /mnt/wrong.key || exit 1
