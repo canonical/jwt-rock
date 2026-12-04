@@ -1,0 +1,15 @@
+name: Rock pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  rock:
+    uses: canonical/rocks-actions/.github/workflows/Rock.yaml@8bfe4906b65510bcb8747194b073127fa99b2b58 # v1.4.2
+    secrets: inherit
+    permissions:
+      packages: write
