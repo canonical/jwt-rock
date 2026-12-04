@@ -2,9 +2,9 @@ name: Rock pipeline
 
 on:
   push:
-    branches: [main]
+    branches: [5.0-26.04]
   pull_request:
-    branches: [main]
+    branches: [5.0-26.04]
   workflow_dispatch:
 
 jobs:
