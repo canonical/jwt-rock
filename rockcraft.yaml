@@ -1,0 +1,32 @@
+name: jwt
+
+base: bare 
+build-base: devel
+version: '5.0' 
+summary: golang implementation of JSON Web Tokens (command-line)
+description: |
+    golang implementation of JSON Web Tokens (command line)
+    Community maintained clone of github.com/dgrijalva/jwt-go.
+    After the original author of the library suggested migrating the
+    maintenance of jwt-go, a dedicated team of open source maintainers
+    decided to clone the existing library into this module.
+platforms: # the platforms this rock should be built on and run on
+    amd64:
+    arm64:
+    ppc64el:
+    s390x:
+
+run-user: _daemon_
+
+parts:
+    jwt:
+        plugin: nil
+        source: https://github.com/hamid2amrani/chisel-releases.git
+        source-type: git
+        source-branch: forward-port-jwt-26.10
+        override-build: |
+            craftctl default
+            chisel cut --release ./ --root ${CRAFT_PART_INSTALL} \
+                base-files_base \
+                base-files_release-info \
+                jwt_bins
