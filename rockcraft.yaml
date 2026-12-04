@@ -1,7 +1,7 @@
 name: jwt
 
 base: bare 
-build-base: devel
+build-base: ubuntu@26.10
 version: '5.0' 
 summary: golang implementation of JSON Web Tokens (command-line)
 description: |

@@ -21,10 +21,10 @@ suites:
       sudo apt remove --yes retry
 
       # Load the rock into docker
-      sudo rockcraft.skopeo --insecure-policy copy "oci-archive:$CRAFT_ARTIFACT" docker-daemon:jwt-rock:latest
+      sudo rockcraft.skopeo --insecure-policy copy "oci-archive:$CRAFT_ARTIFACT" docker-daemon:jwt-rock:26.10
 
     restore: |
-      docker image rm --force jwt-rock:latest
+      docker image rm --force jwt-rock:26.10
 
 exclude:
   - .git
