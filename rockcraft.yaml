@@ -21,12 +21,7 @@ run-user: _daemon_
 parts:
     jwt:
         plugin: nil
-        source: https://github.com/hamid2amrani/chisel-releases.git
-        source-type: git
-        source-branch: forward-port-jwt-26.10
-        override-build: |
-            craftctl default
-            chisel cut --release ./ --root ${CRAFT_PART_INSTALL} \
-                base-files_base \
-                base-files_release-info \
-                jwt_bins
+        stage-packages:
+            - base-files_base
+            - base-files_release-info
+            - jwt_bins
